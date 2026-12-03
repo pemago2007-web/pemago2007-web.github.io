@@ -98,6 +98,12 @@ a { color: inherit; text-decoration: none; }
   background: rgba(255, 255, 255, .2); padding: 4px 12px; border-radius: 999px;
   font-weight: 600; font-size: .85rem;
 }
+.series { background: linear-gradient(135deg, #1a1430, #6d28d9 60%, #8b5cf6); }
+.series span { font-size: 2.6rem; font-weight: 800; }
+.series small {
+  background: rgba(255, 255, 255, .2); padding: 4px 12px; border-radius: 999px;
+  font-weight: 600; font-size: .85rem;
+}
 .codigo { background: #10151f; }
 .codigo code { color: #8fd18f; font-family: Consolas, monospace; font-size: 1rem; line-height: 1.8; }
 
