@@ -102,7 +102,7 @@ h1 {
 .cabecera {
   padding: 2.5rem 2rem;
   border-radius: var(--radio);
-  background: radial-gradient(circle at top left, var(--color-degradado), transparent 70%);
+  background: var(--color-degradado);
 }
 
 .cabecera h1 {
