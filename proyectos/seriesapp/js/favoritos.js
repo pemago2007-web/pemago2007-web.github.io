@@ -4,8 +4,28 @@ const URL_IMAGENES = "https://image.tmdb.org/t/p/w342";
 const contFavoritos = document.querySelector("#contenedor-favoritos")
 const resumenFavoritos = document.querySelector("#resumen-favoritos")
 const mensajeVacio = document.querySelector("#mensaje-vacio")
+const estadisticasGeneros = document.querySelector("#estadisticas-generos")
 
 
+// ======== estadisticas por genero ========
+// decision: reduce para contar, porque convierte la lista de favoritas en un objeto { genero: cuantas } (y no un for con contadores sueltos)
+// decision: serie.generos || [], porque las favoritas guardadas antes no tienen los nombres (y no fallar, porque generos seria undefined)
+// decision: sort sobre object.entries, porque es un array nuevo y no toca las favoritas (y no ordenar el objeto, porque los objetos no se ordenan)
+function pintarEstadisticas(favoritas) {
+    const conteo = favoritas.reduce((acumulador, serie) => {
+        (serie.generos || []).forEach((genero) => {
+            acumulador[genero] = (acumulador[genero] || 0) + 1;
+        });
+        return acumulador;
+    }, {});
+
+    estadisticasGeneros.innerHTML = "";
+    Object.entries(conteo)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([genero, numero]) => {
+            estadisticasGeneros.innerHTML += `<span class="pastilla-genero">${genero} · ${numero}</span>`;
+        });
+}
 
 
 function renderizarFavoritos() {
@@ -16,6 +36,7 @@ function renderizarFavoritos() {
     // decision: return si no hay favoritas, porque no hay nada que pintar ni media que calcular (y no un else enorme, porque se lee peor)
     if (readFavs.length === 0) {
         resumenFavoritos.textContent = "";
+        estadisticasGeneros.innerHTML = "";
         mensajeVacio.classList.remove("d-none")
         return;
     }
@@ -26,6 +47,8 @@ function renderizarFavoritos() {
     const media = suma / readFavs.length
 
     resumenFavoritos.textContent = `Tienes ${readFavs.length} series favoritas · Puntuación media: ⭐ ${media.toFixed(1)}`;
+
+    pintarEstadisticas(readFavs);
 
     readFavs.forEach(({ id, name, poster_path, vote_average }) => {
 

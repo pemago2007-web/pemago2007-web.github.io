@@ -15,7 +15,7 @@
 <body>
 
   <!-- ===== Barra de navegación (igual en las dos páginas, cambia cuál está activa) ===== -->
-  <nav class="navbar navbar-expand-md bg-body-tertiary sticky-top">
+  <nav class="navbar navbar-expand-md sticky-top">
     <div class="container">
       <a class="navbar-brand" href="index.html">SeriesApp</a>
       <!-- Botón del tema fuera del menú plegable para que se vea también en el móvil (lo controla js/tema.js) -->
@@ -33,7 +33,10 @@
             <a class="nav-link" href="index.html">Catálogo</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="favoritos.html">Favoritos</a>
+            <a class="nav-link active" aria-current="page" href="favoritos.html">Favoritos <span class="contador-nav" id="contador-favoritos"></span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="vistas.html">Vistas <span class="contador-nav" id="contador-vistas"></span></a>
           </li>
         </ul>
       </div>
@@ -48,7 +51,10 @@
     </header>
 
     <!-- ===== Resumen: cuántas favoritas y puntuación media (lo rellena el JS) ===== -->
-    <div id="resumen-favoritos" class="mb-4"></div>
+    <div id="resumen-favoritos" class="mb-3"></div>
+
+    <!-- ===== Estadísticas: cuántas favoritas hay de cada género (lo rellena el JS) ===== -->
+    <div id="estadisticas-generos" class="d-flex flex-wrap gap-2 mb-4"></div>
 
     <!-- ===== Mensaje si no hay favoritas (oculto hasta que el JS lo necesite) ===== -->
     <div id="mensaje-vacio" class="alert alert-info d-none" role="status">
@@ -70,6 +76,7 @@
       <nav class="d-flex gap-3" aria-label="Enlaces del pie">
         <a href="index.html">Catálogo</a>
         <a href="favoritos.html">Favoritos</a>
+        <a href="vistas.html">Vistas</a>
       </nav>
       <p class="mb-0 small pie-tmdb">
         Datos e imágenes de <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>.

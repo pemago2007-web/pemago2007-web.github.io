@@ -14,6 +14,8 @@
   --sombra-tarjeta: 0 0.5rem 1.5rem rgba(76, 29, 149, 0.15);
   --color-degradado: rgba(109, 40, 217, 0.14);
   --brillo-poster: 0 0.75rem 2rem rgba(109, 40, 217, 0.35);
+  --color-barra: rgba(255, 255, 255, 0.8);
+  --fondo-ventana: rgba(28, 21, 48, 0.4);
 
   --fuente-titulos: "Poppins", sans-serif;
   --fuente-texto: "Nunito", sans-serif;
@@ -35,6 +37,8 @@
   --sombra-tarjeta: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5);
   --color-degradado: rgba(139, 92, 246, 0.35);
   --brillo-poster: 0 0.75rem 2rem rgba(139, 92, 246, 0.45);
+  --color-barra: rgba(26, 20, 48, 0.8);
+  --fondo-ventana: rgba(5, 3, 12, 0.6);
 }
 
 /* conectar paleta con bootstrap */
@@ -80,6 +84,9 @@ h1 {
   border-bottom: 1px solid var(--color-borde);
   padding-top: 0.9rem;
   padding-bottom: 0.9rem;
+  /* barra translucida: se ven las tarjetas desenfocadas por debajo al hacer scroll */
+  background-color: var(--color-barra);
+  backdrop-filter: blur(12px);
 }
 
 .navbar-brand {
@@ -206,7 +213,8 @@ h1 {
 
 
 /* corazon favorito */
-.btn-favorito {
+.btn-favorito,
+.btn-vista {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
@@ -219,6 +227,14 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.2s, color 0.2s;
+}
+
+/* al pasar el raton el corazon o el ojo crece un poco y se pone morado */
+.btn-favorito:hover,
+.btn-vista:hover {
+  transform: scale(1.12);
+  color: var(--color-primario);
 }
 
 
@@ -231,11 +247,13 @@ h1 {
 }
 
 /* serie fav */
-.btn-favorito.activo {
+.btn-favorito.activo,
+.btn-vista {
   color: var(--color-primario);
 }
 
-.btn-favorito.activo .material-symbols-outlined {
+.btn-favorito.activo .material-symbols-outlined,
+.btn-vista .material-symbols-outlined {
   font-variation-settings:
     'FILL' 1,
     'wght' 400,
@@ -249,16 +267,47 @@ h1 {
   background-color: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-radius: var(--radio);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* fondo de detras de la ventana oscuro y desenfocado */
+.modal-backdrop.show {
+  opacity: 1;
+  background-color: var(--fondo-ventana);
+  backdrop-filter: blur(6px);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--color-borde);
+}
+
+.modal-title {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+}
+
+/* poster de la ventana con el mismo brillo morado que las tarjetas */
+#modal-cuerpo img {
+  border-radius: var(--radio);
+  box-shadow: var(--brillo-poster);
+}
+
+/* generos, puntuacion y estreno en morado */
+#modal-cuerpo strong {
+  color: var(--color-primario);
 }
 
 /* boton fav ventamna */
-#modal-boton-favorito {
+#modal-boton-favorito,
+#modal-boton-vista {
   border-radius: 2rem;
   border-color: var(--color-primario);
   color: var(--color-primario);
 }
 
-#modal-boton-favorito:hover {
+#modal-boton-favorito:hover,
+#modal-boton-vista:hover {
   background-color: var(--color-primario);
   color: var(--color-sobre-primario);
 }
@@ -272,6 +321,17 @@ h1 {
 #mensaje-error,
 #mensaje-vacio {
   border-radius: var(--radio);
+}
+
+/* mensaje de vacio con la paleta (y no el azul de bootstrap) */
+#mensaje-vacio {
+  background-color: var(--color-superficie-suave);
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+#mensaje-vacio .alert-link {
+  color: var(--color-primario);
 }
 
 /* footer */
@@ -306,10 +366,115 @@ h1 {
 }
 
 
-#resumen-favoritos:not(:empty) {
+#resumen-favoritos:not(:empty),
+#resumen-vistas:not(:empty) {
   display: inline-block;
   padding: 0.75rem 1.25rem;
   border-radius: 2rem;
   background-color: var(--color-superficie-suave);
+  font-weight: 600;
+}
+
+/* texto seleccionado en morado */
+::selection {
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+
+/* ===== mejoras de js ===== */
+
+/* numero de favoritas y vistas en la barra (se oculta si esta vacio) */
+.contador-nav {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 2rem;
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.contador-nav:empty {
+  display: none;
+}
+
+/* ojo encima del poster si la serie ya esta vista */
+.marca-vista {
+  position: absolute;
+  top: 3.5rem;
+  right: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--color-fondo-corazon);
+  color: var(--color-primario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marca-vista .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+/* cuantas series se ven */
+#contador-resultados {
+  color: var(--color-texto-suave);
+}
+
+/* boton limpiar filtros */
+#boton-limpiar {
+  border-radius: 2rem;
+  border-color: var(--color-borde);
+  color: var(--color-texto-suave);
+}
+
+#boton-limpiar:hover {
+  border-color: var(--color-primario);
+  background-color: transparent;
+  color: var(--color-primario);
+}
+
+/* mensaje sin resultados, igual que el de vacio */
+#sin-resultados {
+  border-radius: var(--radio);
+  background-color: var(--color-superficie-suave);
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+/* boton cargar mas, igual que los de la ventana */
+#boton-mas {
+  border-radius: 2rem;
+  padding: 0.6rem 1.5rem;
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+#boton-mas:hover {
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+/* aviso de abajo (toast) */
+.toast {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  box-shadow: var(--sombra-tarjeta);
+  font-weight: 600;
+}
+
+/* estadisticas por genero en favoritos */
+.pastilla-genero {
+  padding: 0.35rem 0.9rem;
+  border-radius: 2rem;
+  border: 1px solid var(--color-primario);
+  color: var(--color-primario);
+  font-size: 0.9rem;
   font-weight: 600;
 }
